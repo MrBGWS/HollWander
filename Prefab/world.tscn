@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c6a5gswbm034k"]
+
+[ext_resource type="Texture2D" uid="uid://c3wxdi73xifuu" path="res://icon.svg" id="1_blqum"]
+[ext_resource type="PackedScene" uid="uid://b1wp1w5tjwde7" path="res://Prefab/player.tscn" id="2_lm851"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lm851"]
+albedo_texture = ExtResource("1_blqum")
+uv1_triplanar = true
+
+[sub_resource type="VoxelGeneratorFlat" id="VoxelGeneratorFlat_dlx0m"]
+
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_tia8g"]
+
+[sub_resource type="Environment" id="Environment_dlx0m"]
+ambient_light_color = Color(0.4390491, 0.43904912, 0.43904912, 1)
+
+[node name="World" type="Node3D" unique_id=295814014]
+
+[node name="VoxelTerrain" type="VoxelTerrain" parent="." unique_id=528164059]
+material_override = SubResource("StandardMaterial3D_lm851")
+generator = SubResource("VoxelGeneratorFlat_dlx0m")
+mesher = SubResource("VoxelMesherTransvoxel_tia8g")
+
+[node name="Player" parent="." unique_id=949987881 node_paths=PackedStringArray("voxel_terrain") instance=ExtResource("2_lm851")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043671012, 2.1594982, 0)
+voxel_terrain = NodePath("../VoxelTerrain")
+
+[node name="VoxelViewer" type="VoxelViewer" parent="Player" unique_id=1678541583]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=184428058]
+transform = Transform3D(1, 0, 0, 0, 0.9472305, 0.32055315, 0, -0.32055315, 0.9472305, 0, 3.9220767, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=825769845]
+environment = SubResource("Environment_dlx0m")
+
+[editable path="Player"]
