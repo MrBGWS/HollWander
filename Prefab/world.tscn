@@ -20,6 +20,12 @@ height_range = 10.0
 [sub_resource type="Environment" id="Environment_dlx0m"]
 ambient_light_color = Color(0.4390491, 0.43904912, 0.43904912, 1)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dlx0m"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t0t50"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x157e"]
+
 [node name="World" type="Node3D" unique_id=295814014]
 
 [node name="VoxelTerrain" type="VoxelTerrain" parent="." unique_id=528164059]
@@ -29,7 +35,7 @@ generator = SubResource("VoxelGeneratorNoise2D_hv2gi")
 mesher = SubResource("VoxelMesherTransvoxel_tia8g")
 
 [node name="Player" parent="." unique_id=949987881 node_paths=PackedStringArray("voxel_terrain") instance=ExtResource("2_lm851")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043671012, 12.268307, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043671012, 8.340191, 0)
 voxel_terrain = NodePath("../VoxelTerrain")
 
 [node name="VoxelViewer" type="VoxelViewer" parent="Player" unique_id=1678541583]
@@ -40,5 +46,20 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=825769845]
 environment = SubResource("Environment_dlx0m")
+
+[node name="Tree" type="Node3D" parent="." unique_id=1214998149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.950138, 5.8976483, 0)
+
+[node name="WholeTree" type="RigidBody3D" parent="Tree" unique_id=730929307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.573833, 0)
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tree/WholeTree" unique_id=1653772705]
+shape = SubResource("CapsuleShape3D_dlx0m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tree/WholeTree" unique_id=1603560295]
+mesh = SubResource("CylinderMesh_t0t50")
+surface_material_override/0 = SubResource("StandardMaterial3D_x157e")
 
 [editable path="Player"]

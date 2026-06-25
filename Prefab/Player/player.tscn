@@ -8,6 +8,14 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ed584"]
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_ed584"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.5
+
+[sub_resource type="PrismMesh" id="PrismMesh_hv2gi"]
+size = Vector3(0.055, 0.1, 0.1)
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_dlx0m"]
 uv2_padding = 2.14
 top_radius = 0.06
@@ -18,11 +26,23 @@ collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_wftou")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=753255221]
+[node name="RenderPart" type="CollisionShape3D" parent="." unique_id=753255221]
 shape = SubResource("CapsuleShape3D_dlx0m")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=564520623]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RenderPart" unique_id=564520623]
 mesh = SubResource("CapsuleMesh_ed584")
+
+[node name="Tool" type="Node3D" parent="RenderPart" unique_id=1375765169]
+
+[node name="Axe" type="Node3D" parent="RenderPart/Tool" unique_id=920008340]
+transform = Transform3D(2.02, 0, 0, 0, 2.02, 0, 0, 0, 2.02, 0.8078824, 0.7212696, 0.3526548)
+
+[node name="bone" type="MeshInstance3D" parent="RenderPart/Tool/Axe" unique_id=1615759348]
+mesh = SubResource("CylinderMesh_ed584")
+
+[node name="head" type="MeshInstance3D" parent="RenderPart/Tool/Axe" unique_id=1284621343]
+transform = Transform3D(1, 0, 0, 0, -0.051965468, -0.9986489, 0, 0.9986489, -0.051965468, 0, 0.1997974, 0.05055836)
+mesh = SubResource("PrismMesh_hv2gi")
 
 [node name="CameraSpringArm" type="SpringArm3D" parent="." unique_id=457496818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66726446, 0)

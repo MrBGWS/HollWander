@@ -8,6 +8,8 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
+#渲染体部分
+@onready var renderPart = $RenderPart
 #转向速度
 var rotate_speed = 0.1
 
@@ -32,8 +34,8 @@ func _physics_process(delta: float) -> void:
         velocity.x = direction.x * SPEED
         velocity.z = direction.z * SPEED
         #模型碰撞体转向
-        var diff = angle_difference($CollisionShape3D.global_rotation.y, get_viewport().get_camera_3d().global_rotation.y)
-        $CollisionShape3D.global_rotation.y += sign(diff) * rotate_speed if abs(sign(diff) * rotate_speed) < abs(diff) else diff
+        var diff = angle_difference(renderPart.global_rotation.y, get_viewport().get_camera_3d().global_rotation.y)
+        renderPart.global_rotation.y += sign(diff) * rotate_speed if abs(sign(diff) * rotate_speed) < abs(diff) else diff
         #$CollisionShape3D.global_rotation.y = move_toward($CollisionShape3D.global_rotation.y ,get_viewport().get_camera_3d().global_rotation.y, rotate_speed)
         
     else:
