@@ -89,6 +89,11 @@ esc={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="地形"
+3d_physics/layer_2="单位"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
