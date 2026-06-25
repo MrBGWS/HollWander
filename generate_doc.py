@@ -120,6 +120,16 @@ run._element.rPr.rFonts.set(qn('w:eastAsia'), '微软雅黑')
 run.font.color.rgb = RGBColor(0x1A, 0x47, 0x8A)
 run.bold = True
 
+doc.add_paragraph()
+
+en_title = doc.add_paragraph()
+en_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+run = en_title.add_run('HoleWander')
+run.font.size = Pt(22)
+run.font.name = '微软雅黑'
+run.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
+run.italic = True
+
 subtitle = doc.add_paragraph()
 subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
 run = subtitle.add_run('—— 体素生存 × 战略建造 ——')
@@ -807,6 +817,6 @@ run.italic = True
 # ============================================================
 # 保存文档
 # ============================================================
-output_path = r'C:\Godot\Project\unname\洞行者_游戏策划案.docx'
+output_path = r'C:\Godot\Project\HoleWander\洞行者_游戏策划案.docx'
 doc.save(output_path)
 print(f'文档已保存至: {output_path}')

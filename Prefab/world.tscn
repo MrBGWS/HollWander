@@ -17,6 +17,7 @@ ambient_light_color = Color(0.4390491, 0.43904912, 0.43904912, 1)
 [node name="World" type="Node3D" unique_id=295814014]
 
 [node name="VoxelTerrain" type="VoxelTerrain" parent="." unique_id=528164059]
+collision_mask = 3
 material_override = SubResource("StandardMaterial3D_lm851")
 generator = SubResource("VoxelGeneratorFlat_dlx0m")
 mesher = SubResource("VoxelMesherTransvoxel_tia8g")
