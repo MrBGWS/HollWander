@@ -46,5 +46,8 @@ func _physics_process(delta: float) -> void:
     if Input.is_action_just_pressed("left_click"):
         voxel_tool.mode = VoxelTool.MODE_REMOVE
         voxel_tool.do_sphere($ForwardSpringArm/ForwardMarker.global_position, 2.0)
-        
     
+    #填补voxel的相关代码
+    if Input.is_action_just_pressed("right_click"):
+        voxel_tool.mode = VoxelTool.MODE_ADD
+        voxel_tool.do_sphere($ForwardSpringArm/ForwardMarker.global_position, 2.0)

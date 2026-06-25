@@ -7,7 +7,13 @@
 albedo_texture = ExtResource("1_blqum")
 uv1_triplanar = true
 
-[sub_resource type="VoxelGeneratorFlat" id="VoxelGeneratorFlat_dlx0m"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lm851"]
+seed = 1
+
+[sub_resource type="VoxelGeneratorNoise2D" id="VoxelGeneratorNoise2D_hv2gi"]
+noise = SubResource("FastNoiseLite_lm851")
+height_start = 0.0
+height_range = 10.0
 
 [sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_tia8g"]
 
@@ -19,11 +25,11 @@ ambient_light_color = Color(0.4390491, 0.43904912, 0.43904912, 1)
 [node name="VoxelTerrain" type="VoxelTerrain" parent="." unique_id=528164059]
 collision_mask = 3
 material_override = SubResource("StandardMaterial3D_lm851")
-generator = SubResource("VoxelGeneratorFlat_dlx0m")
+generator = SubResource("VoxelGeneratorNoise2D_hv2gi")
 mesher = SubResource("VoxelMesherTransvoxel_tia8g")
 
 [node name="Player" parent="." unique_id=949987881 node_paths=PackedStringArray("voxel_terrain") instance=ExtResource("2_lm851")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043671012, 2.1594982, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043671012, 12.268307, 0)
 voxel_terrain = NodePath("../VoxelTerrain")
 
 [node name="VoxelViewer" type="VoxelViewer" parent="Player" unique_id=1678541583]
