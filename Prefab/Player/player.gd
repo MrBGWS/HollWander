@@ -1,3 +1,4 @@
+#主角色控制脚本
 extends CharacterBody3D
 
 @export var voxel_terrain : VoxelTerrain
@@ -44,4 +45,6 @@ func _physics_process(delta: float) -> void:
     #挖掘voxel相关代码
     if Input.is_action_just_pressed("left_click"):
         voxel_tool.mode = VoxelTool.MODE_REMOVE
-        voxel_tool.do_sphere(self.global_position, 2.0)
+        voxel_tool.do_sphere($ForwardSpringArm/ForwardMarker.global_position, 2.0)
+        
+    

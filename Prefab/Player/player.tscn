@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b1wp1w5tjwde7"]
+
+[ext_resource type="Script" uid="uid://mombh0ghhupj" path="res://Prefab/Player/player.gd" id="1_wftou"]
+[ext_resource type="Script" uid="uid://dgvnkqasukdno" path="res://Prefab/Player/camera_spring_arm.gd" id="2_ohvtk"]
+[ext_resource type="Script" uid="uid://6uqlfo16h2va" path="res://Prefab/Player/forward_spring_arm.gd" id="3_gh5aj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dlx0m"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ed584"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dlx0m"]
+uv2_padding = 2.14
+top_radius = 0.06
+height = 0.635
+
+[node name="Player" type="CharacterBody3D" unique_id=949987881]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_wftou")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=753255221]
+shape = SubResource("CapsuleShape3D_dlx0m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=564520623]
+mesh = SubResource("BoxMesh_ed584")
+
+[node name="CameraSpringArm" type="SpringArm3D" parent="." unique_id=457496818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66726446, 0)
+spring_length = 2.0
+script = ExtResource("2_ohvtk")
+
+[node name="Camera3D" type="Camera3D" parent="CameraSpringArm" unique_id=911805131]
+
+[node name="ForwardSpringArm" type="SpringArm3D" parent="." unique_id=1601971016]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+spring_length = 2.5
+script = ExtResource("3_gh5aj")
+
+[node name="ForwardMarker" type="Marker3D" parent="ForwardSpringArm" unique_id=729318557]
+gizmo_extents = 2.39
+
+[node name="testMesh" type="MeshInstance3D" parent="ForwardSpringArm/ForwardMarker" unique_id=1429838226]
+mesh = SubResource("CylinderMesh_dlx0m")

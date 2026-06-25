@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6a5gswbm034k"]
 
 [ext_resource type="Texture2D" uid="uid://c3wxdi73xifuu" path="res://icon.svg" id="1_blqum"]
-[ext_resource type="PackedScene" uid="uid://b1wp1w5tjwde7" path="res://Prefab/player.tscn" id="2_lm851"]
+[ext_resource type="PackedScene" uid="uid://b1wp1w5tjwde7" path="res://Prefab/Player/player.tscn" id="2_lm851"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lm851"]
 albedo_texture = ExtResource("1_blqum")
