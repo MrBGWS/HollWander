@@ -24,6 +24,7 @@ resources_spreadsheet_view/freeze_first_column=true
 [application]
 
 config/name="HoleWander"
+config/tags=PackedStringArray("3d")
 run/main_scene="uid://c6a5gswbm034k"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
@@ -98,6 +99,8 @@ right_click={
 
 3d_physics/layer_1="地形"
 3d_physics/layer_2="单位"
+3d_physics/layer_3="掉落物"
+3d_physics/layer_16="可互动区域"
 
 [physics]
 

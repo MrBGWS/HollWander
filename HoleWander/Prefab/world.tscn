@@ -26,6 +26,13 @@ ambient_light_color = Color(0.4390491, 0.43904912, 0.43904912, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x157e"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lm851"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dlx0m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dlx0m"]
+
 [node name="World" type="Node3D" unique_id=295814014]
 
 [node name="VoxelTerrain" type="VoxelTerrain" parent="." unique_id=528164059]
@@ -61,5 +68,25 @@ shape = SubResource("CapsuleShape3D_dlx0m")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Tree/WholeTree" unique_id=1603560295]
 mesh = SubResource("CylinderMesh_t0t50")
 surface_material_override/0 = SubResource("StandardMaterial3D_x157e")
+
+[node name="PickAbleThing" type="RigidBody3D" parent="." unique_id=606311843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.7812324, 4.7923594)
+collision_layer = 4
+collision_mask = 5
+
+[node name="BodyShape" type="CollisionShape3D" parent="PickAbleThing" unique_id=239128980]
+shape = SubResource("BoxShape3D_lm851")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickAbleThing/BodyShape" unique_id=1417996839]
+transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0.51, 0, 0, 0)
+mesh = SubResource("BoxMesh_dlx0m")
+
+[node name="Area3D" type="Area3D" parent="PickAbleThing" unique_id=1419658283]
+collision_layer = 32768
+collision_mask = 32768
+
+[node name="TouchShape" type="CollisionShape3D" parent="PickAbleThing/Area3D" unique_id=1908397542]
+transform = Transform3D(2.405, 0, 0, 0, 2.405, 0, 0, 0, 2.405, 0, 0, 0)
+shape = SubResource("BoxShape3D_dlx0m")
 
 [editable path="Player"]
