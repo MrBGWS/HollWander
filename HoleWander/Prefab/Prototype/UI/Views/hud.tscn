@@ -1,0 +1,158 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Prefab/Prototype/UI/Views/hud.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Prefab/Prototype/UI/Views/view_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+bg_color = Color(0.91, 0.39, 0.35, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina"]
+bg_color = Color(0.51, 0.80, 0.64, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Status" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_right = 0.34
+offset_left = 16.0
+offset_top = 84.0
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Status"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Status/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 3
+
+[node name="HealthHeader" type="HBoxContainer" parent="Status/Content"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Status/Content/HealthHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "生命"
+
+[node name="HealthValue" type="Label" parent="Status/Content/HealthHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "0 / 0"
+
+[node name="Health" type="ProgressBar" parent="Status/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+show_percentage = false
+
+[node name="StaminaHeader" type="HBoxContainer" parent="Status/Content"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Status/Content/StaminaHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "耐力"
+
+[node name="StaminaValue" type="Label" parent="Status/Content/StaminaHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "0 / 0"
+
+[node name="Stamina" type="ProgressBar" parent="Status/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_stamina")
+show_percentage = false
+
+[node name="Teammate" type="Label" parent="Status/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="Tool" type="Label" parent="Status/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="Goal" type="Label" parent="Status/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.56, 1)
+autowrap_mode = 3
+
+[node name="Guidance" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.2
+anchor_top = 1.0
+anchor_right = 0.8
+anchor_bottom = 1.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Guidance"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Target" type="Label" parent="Guidance/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Prompt" type="Label" parent="Guidance/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Feedback" type="Label" parent="Guidance/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.56, 1)
+horizontal_alignment = 1
+autowrap_mode = 3

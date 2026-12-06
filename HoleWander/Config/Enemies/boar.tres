@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Prefab/CoopLab/Combat/Enemies/enemy_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" path="res://Prefab/CoopLab/Combat/Enemies/boar.tscn" id="2_view"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"boar"
+kind = 1
+display_name = "香菇猪"
+appearance = ExtResource("2_view")
+spawn_offset = Vector3(20, 0, 24)
+max_hp = 40.0
+body_radius = 0.49
+body_height = 1.25
+move_speed = 2.4

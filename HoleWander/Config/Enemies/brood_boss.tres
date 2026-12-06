@@ -1,0 +1,41 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Prefab/Prototype/Boss/brood_boss_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"brood_boss"
+max_health = 150.0
+aggro_radius = 9.5
+aggro_height = 5.0
+first_attack_delay = 0.9
+idle_between_attacks = 0.55
+recovery_seconds = 1.15
+body_melee_radius = 1.15
+terrain_mask = 1
+snap_base_to_floor = true
+base_probe_up = 1.4
+base_probe_down = 3.0
+floor_min_normal_y = 0.57
+lob_windup = 0.85
+sacs_per_lob = 2
+max_active_sacs = 6
+sac_hatch_delay = 4.0
+sac_health = 25.0
+sac_flight_seconds = 1.1
+sac_arc_height = 2.05
+sac_scatter = 1.35
+sac_melee_radius = 0.42
+quake_weight = 0.5
+fan_windup = 0.85
+fan_aimed_shots = 5
+fan_aimed_width_degrees = 56.0
+fan_outer_shots = 8
+max_active_shots = 16
+shot_speed = 7.2
+shot_lifetime = 2.35
+shot_radius = 0.22
+shot_damage = 14.0
+shot_player_cooldown = 0.25
+target_radius = 0.34
+target_height = 1.65

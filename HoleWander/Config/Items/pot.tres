@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Config/Items/item_definition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Config/Items/Visuals/pot.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"pot"
+display_name = "菌盖锅"
+sort_order = 90
+is_station = true
+station_scene = ExtResource("2")

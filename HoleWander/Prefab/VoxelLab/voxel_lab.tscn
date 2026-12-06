@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://cc1nl7yhd2acf"]
+
+[ext_resource type="Script" uid="uid://dx0y1s12jp7nj" path="res://Prefab/VoxelLab/voxel_lab.gd" id="1_lab"]
+[ext_resource type="Script" uid="uid://ct8ymnudgursm" path="res://Prefab/VoxelLab/lab_terrain.gd" id="2_terrain"]
+[ext_resource type="PackedScene" path="res://Prefab/VoxelLab/lab_player.tscn" id="3_player"]
+
+[sub_resource type="Environment" id="Environment_lab"]
+background_mode = 1
+background_color = Color(0.09, 0.11, 0.19, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.78, 0.82, 1, 1)
+ambient_light_energy = 0.85
+
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_b1mn2"]
+
+[sub_resource type="StandardMaterial3D" id="Material_target"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.88, 0.35, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_target"]
+material = SubResource("Material_target")
+size = Vector3(1.015, 1.015, 1.015)
+
+[node name="VoxelLab" type="Node3D" unique_id=1613857662]
+script = ExtResource("1_lab")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1822443374]
+environment = SubResource("Environment_lab")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1943191875]
+transform = Transform3D(0.81915206, 0.45198438, -0.35312894, 0, 0.6156615, 0.7880107, 0.57357645, -0.6455006, 0.5043204, 0, 0, 0)
+light_energy = 0.75
+shadow_enabled = true
+
+[node name="Terrain" type="VoxelTerrain" parent="." unique_id=998381084]
+mesher = SubResource("VoxelMesherTransvoxel_b1mn2")
+script = ExtResource("2_terrain")
+
+[node name="LabDataViewer" type="VoxelViewer" parent="." unique_id=2143042507]
+view_distance = 48
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -8, 16)
+
+[node name="Player" parent="." unique_id=2067591204 instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.4, 17)
+
+[node name="Target" type="MeshInstance3D" parent="." unique_id=21588320]
+visible = false
+cast_shadow = 0
+mesh = SubResource("BoxMesh_target")
+
+[node name="ShaftASign" type="Label3D" parent="." unique_id=2002908080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.5, 5)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.69, 0.9, 1, 1)
+text = "A   ·   岩石底板"
+font_size = 52
+outline_size = 10
+
+[node name="ShaftBSign" type="Label3D" parent="." unique_id=1110667817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 1.5, 25)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.69, 0.9, 1, 1)
+text = "B   ·   岩石底板"
+font_size = 52
+outline_size = 10
+
+[node name="TreeSign" type="Label3D" parent="." unique_id=1165993152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 1.45, 14.25)
+pixel_size = 0.007
+billboard = 1
+modulate = Color(1, 0.85, 0.57, 1)
+text = "砍断树根"
+font_size = 42
+outline_size = 10
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1185439929]
+
+[node name="Help" type="Label" parent="HUD" unique_id=893375090]
+offset_left = 18.0
+offset_top = 12.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+text = "体素实验场   |   WASD 移动 · 鼠标转向 · 空格跳跃
+按住左键挖掘 · 右键放朽壤 · 1 徒手 / 2 斧 / 3 镐 · R 重置 · Esc 释放鼠标"
+
+[node name="Status" type="Label" parent="HUD" unique_id=1872809014]
+offset_left = 18.0
+offset_top = 70.0
+theme_override_colors/font_color = Color(1, 0.89, 0.63, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+text = "正在准备方块与碰撞……"
+
+[node name="Reticle" type="Label" parent="HUD" unique_id=2070781250]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -12.0
+offset_right = 10.0
+offset_bottom = 12.0
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1

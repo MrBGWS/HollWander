@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Config/Voxels/voxel_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"soil"
+display_name = "朽壤"
+tint = Color(0.447058824, 0.533333333, 0.341176471, 1)
+hand_diggable = true
+pick_diggable = true
+placeable = true

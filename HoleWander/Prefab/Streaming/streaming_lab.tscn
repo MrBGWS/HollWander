@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dvpywapigicv3"]
+
+[ext_resource type="Script" path="res://Prefab/Streaming/streaming_lab.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Prefab/VoxelLab/lab_player.tscn" id="2"]
+
+[sub_resource type="Environment" id="Environment_stream"]
+background_mode = 1
+background_color = Color(0.19, 0.26, 0.3, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.78, 0.88, 1, 1)
+ambient_light_energy = 0.85
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.19, 0.26, 0.3, 1)
+fog_density = 1.0
+fog_depth_begin = 64.0
+fog_depth_end = 128.0
+
+[node name="StreamingLab" type="Node3D" unique_id=1361384138]
+script = ExtResource("1")
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=577490611]
+environment = SubResource("Environment_stream")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=30190600]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+light_color = Color(1, 0.92, 0.78, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 42.0
+
+[node name="Player" parent="." unique_id=1294562586 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=286922829]
+
+[node name="Status" type="Label" parent="UI" unique_id=1986544108]
+offset_left = 16.0
+offset_top = 14.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+text = "准备地形……"
+
+[node name="Reticle" type="Label" parent="UI" unique_id=380749869]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -10.0
+offset_right = 8.0
+offset_bottom = 10.0
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1

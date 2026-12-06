@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Material_log"]
+albedo_color = Color(0.529411765, 0.28627451, 0.156862745, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_log"]
+material = SubResource("Material_log")
+size = Vector3(0.65, 0.13, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="Material_flame"]
+albedo_color = Color(1, 0.603921569, 0.223529412, 1)
+emission_enabled = true
+emission = Color(1, 0.603921569, 0.223529412, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="CylinderMesh" id="Mesh_flame"]
+material = SubResource("Material_flame")
+top_radius = 0.02
+bottom_radius = 0.21
+height = 0.55
+radial_segments = 6
+
+[node name="Campfire" type="Node3D"]
+
+[node name="LogLeft" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.1, 0)
+rotation = Vector3(0, -0.6981317, 0)
+mesh = SubResource("Mesh_log")
+
+[node name="LogRight" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.1, 0)
+rotation = Vector3(0, 0.6981317, 0)
+mesh = SubResource("Mesh_log")
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.37, 0)
+mesh = SubResource("Mesh_flame")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.55, 0)
+light_color = Color(1, 0.678431373, 0.392156863, 1)
+light_energy = 0.8
+omni_range = 3.5

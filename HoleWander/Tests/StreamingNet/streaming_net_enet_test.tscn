@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Tests/StreamingNet/streaming_net_enet_test.gd" id="1_test"]
+
+[node name="StreamingNetENetTest" type="Node"]
+script = ExtResource("1_test")

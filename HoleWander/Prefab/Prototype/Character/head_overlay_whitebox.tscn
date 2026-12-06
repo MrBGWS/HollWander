@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Crown"]
+albedo_color = Color(0.6, 0.66, 0.67, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_Crown"]
+material = SubResource("Mat_Crown")
+size = Vector3(0.51, 0.12, 0.42)
+
+[node name="HeadOverlayWhitebox" type="Node3D"]
+
+[node name="Crown" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.06, 0.035)
+mesh = SubResource("Mesh_Crown")

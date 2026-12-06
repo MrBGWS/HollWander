@@ -25,12 +25,13 @@ resources_spreadsheet_view/freeze_first_column=true
 
 config/name="HoleWander"
 config/tags=PackedStringArray("3d")
-run/main_scene="uid://c6a5gswbm034k"
+run/main_scene="res://Prefab/Prototype/prototype_streaming.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
+ConfigManage="*res://Config/config_manage.gd"
 DialogueManager="*uid://c3rodes2l3gxb"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 InputHelper="*uid://cholww48njaeh"
@@ -40,6 +41,8 @@ SoundManager="*uid://vqnqvndpsftt"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

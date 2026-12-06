@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Prefab/CoopLab/coop_lab.gd" id="1_lab"]
+[ext_resource type="PackedScene" path="res://Prefab/CoopLab/coop_shell.tscn" id="2_shell"]
+[ext_resource type="Script" path="res://Prefab/CoopLab/Combat/coop_combat.gd" id="3_combat"]
+
+[sub_resource type="Environment" id="Environment_coop"]
+background_mode = 1
+background_color = Color(0.09, 0.11, 0.19, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.84, 1, 1)
+ambient_light_energy = 0.85
+
+[node name="CoopLab" type="Node3D"]
+script = ExtResource("1_lab")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_coop")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -35, 0)
+light_energy = 0.75
+shadow_enabled = true
+
+[node name="Shell" parent="." instance=ExtResource("2_shell")]
+
+[node name="Levels" type="Node3D" parent="."]
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="Combat" type="Node" parent="."]
+script = ExtResource("3_combat")

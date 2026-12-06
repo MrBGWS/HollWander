@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Prefab/Prototype/Boss/brood_boss.gd" id="1_boss"]
+[ext_resource type="PackedScene" path="res://Prefab/Prototype/Boss/brood_body.tscn" id="3_model"]
+
+[node name="GiantBroodMushroom" type="Node3D"]
+script = ExtResource("1_boss")
+
+[node name="BroodBody" parent="." instance=ExtResource("3_model")]

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Config/Items/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fried_pork"
+display_name = "香菇煎肉"
+sort_order = 70
+food_bonus_health = 20.0
+food_bonus_stamina = 10.0
+food_duration_seconds = 1800.0

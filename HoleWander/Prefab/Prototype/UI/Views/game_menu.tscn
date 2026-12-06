@@ -1,0 +1,186 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Prefab/Prototype/UI/Views/game_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Prefab/Prototype/UI/Views/view_theme.tres" id="2_theme"]
+
+[node name="GameMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01, 0.02, 0.03, 0.64)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(352, 260)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Game Menu"
+
+[node name="Divider" type="HSeparator" parent="Center/Panel/Content"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuPage" type="VBoxContainer" parent="Center/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Continue" type="Button" parent="Center/Panel/Content/MenuPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Continue"
+
+[node name="Settings" type="Button" parent="Center/Panel/Content/MenuPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Settings"
+
+[node name="ExitGame" type="Button" parent="Center/Panel/Content/MenuPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Exit Game"
+
+[node name="LiveNote" type="Label" parent="Center/Panel/Content/MenuPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.78, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "The game keeps running while the menu is open."
+autowrap_mode = 3
+
+[node name="SettingsPage" type="VBoxContainer" parent="Center/Panel/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="SensitivityHeader" type="HBoxContainer" parent="Center/Panel/Content/SettingsPage"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SensitivityLabel" type="Label" parent="Center/Panel/Content/SettingsPage/SensitivityHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mouse Sensitivity"
+
+[node name="SensitivityValue" type="Label" parent="Center/Panel/Content/SettingsPage/SensitivityHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1.00x"
+
+[node name="Sensitivity" type="HSlider" parent="Center/Panel/Content/SettingsPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_force_pass_scroll_events = false
+min_value = 0.25
+max_value = 3.0
+step = 0.01
+value = 1.0
+
+[node name="VolumeHeader" type="HBoxContainer" parent="Center/Panel/Content/SettingsPage"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VolumeLabel" type="Label" parent="Center/Panel/Content/SettingsPage/VolumeHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume"
+
+[node name="VolumeValue" type="Label" parent="Center/Panel/Content/SettingsPage/VolumeHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100%"
+
+[node name="Volume" type="HSlider" parent="Center/Panel/Content/SettingsPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_force_pass_scroll_events = false
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Back" type="Button" parent="Center/Panel/Content/SettingsPage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Back"
+
+[node name="ExitPage" type="VBoxContainer" parent="Center/Panel/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="Center/Panel/Content/ExitPage"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Leave the current game and quit?"
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Center/Panel/Content/ExitPage"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CancelExit" type="Button" parent="Center/Panel/Content/ExitPage/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="ConfirmExit" type="Button" parent="Center/Panel/Content/ExitPage/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Exit Game"
+
+[connection signal="visibility_changed" from="." to="." method="_focus_page"]
+[connection signal="pressed" from="Center/Panel/Content/MenuPage/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Center/Panel/Content/MenuPage/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Center/Panel/Content/MenuPage/ExitGame" to="." method="_on_exit_pressed"]
+[connection signal="value_changed" from="Center/Panel/Content/SettingsPage/Sensitivity" to="." method="_on_sensitivity_value_changed"]
+[connection signal="value_changed" from="Center/Panel/Content/SettingsPage/Volume" to="." method="_on_volume_value_changed"]
+[connection signal="pressed" from="Center/Panel/Content/SettingsPage/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Panel/Content/ExitPage/Actions/CancelExit" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Center/Panel/Content/ExitPage/Actions/ConfirmExit" to="." method="_on_confirm_exit_pressed"]

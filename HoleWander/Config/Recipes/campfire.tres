@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Config/Recipes/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"campfire"
+sort_order = 20
+ingredients = Dictionary[StringName, int]({&"wood": 1})
+output = &"campfire"
+place_in_world = true

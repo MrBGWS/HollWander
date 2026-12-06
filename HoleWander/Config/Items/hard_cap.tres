@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Config/Items/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hard_cap"
+display_name = "硬菌盖"
+sort_order = 20
+drop_color = Color(1, 0.882352941, 0.537254902, 1)

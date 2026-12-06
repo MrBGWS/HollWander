@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3]
+
+[sub_resource type="StandardMaterial3D" id="BodyColor"]
+albedo_color = Color(0.65, 0.35, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="Body"]
+material = SubResource("BodyColor")
+size = Vector3(0.86, 0.64, 1.03)
+
+[sub_resource type="BoxMesh" id="Leg"]
+material = SubResource("BodyColor")
+size = Vector3(0.19, 0.36, 0.21)
+
+[sub_resource type="StandardMaterial3D" id="SnoutColor"]
+albedo_color = Color(0.9, 0.57, 0.39, 1)
+
+[sub_resource type="BoxMesh" id="Snout"]
+material = SubResource("SnoutColor")
+size = Vector3(0.53, 0.3, 0.43)
+
+[sub_resource type="CylinderMesh" id="Tusk"]
+material = SubResource("SnoutColor")
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.28
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="CapColor"]
+albedo_color = Color(0.43, 0.6, 0.17, 1)
+
+[sub_resource type="SphereMesh" id="Cap"]
+material = SubResource("CapColor")
+radius = 0.46
+height = 0.44
+radial_segments = 10
+rings = 5
+
+[node name="Boar" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.59, 0.07)
+mesh = SubResource("Body")
+
+[node name="Snout" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.46, -0.56)
+mesh = SubResource("Snout")
+
+[node name="LeftTusk" type="MeshInstance3D" parent="."]
+position = Vector3(-0.265, 0.44, -0.61)
+rotation = Vector3(-0.6, 0, -0.25)
+mesh = SubResource("Tusk")
+
+[node name="RightTusk" type="MeshInstance3D" parent="."]
+position = Vector3(0.265, 0.44, -0.61)
+rotation = Vector3(-0.6, 0, 0.25)
+mesh = SubResource("Tusk")
+
+[node name="FrontLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.29, 0.18, -0.32)
+mesh = SubResource("Leg")
+
+[node name="FrontRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.29, 0.18, -0.32)
+mesh = SubResource("Leg")
+
+[node name="BackLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.29, 0.18, 0.44)
+mesh = SubResource("Leg")
+
+[node name="BackRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.29, 0.18, 0.44)
+mesh = SubResource("Leg")
+
+[node name="BackCap" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.99, 0.18)
+mesh = SubResource("Cap")

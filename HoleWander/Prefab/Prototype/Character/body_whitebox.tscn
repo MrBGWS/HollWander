@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Shell"]
+albedo_color = Color(0.78, 0.8, 0.8, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Boot"]
+albedo_color = Color(0.29, 0.33, 0.37, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_Torso"]
+material = SubResource("Mat_Shell")
+size = Vector3(0.65, 0.62, 0.44)
+
+[sub_resource type="BoxMesh" id="Mesh_Boot"]
+material = SubResource("Mat_Boot")
+size = Vector3(0.265, 0.385, 0.425)
+
+[sub_resource type="BoxMesh" id="Mesh_Arm"]
+material = SubResource("Mat_Shell")
+size = Vector3(0.17, 0.35, 0.275)
+
+[node name="BodyWhitebox" type="Node3D"]
+
+[node name="Torso" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.65, 0)
+mesh = SubResource("Mesh_Torso")
+
+[node name="BootL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.16, 0.1925, -0.035)
+mesh = SubResource("Mesh_Boot")
+
+[node name="BootR" type="MeshInstance3D" parent="."]
+position = Vector3(0.16, 0.1925, -0.035)
+mesh = SubResource("Mesh_Boot")
+
+[node name="ArmL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.365, 0.654, 0)
+rotation = Vector3(0, 0, -0.1570796)
+mesh = SubResource("Mesh_Arm")
+
+[node name="ArmR" type="MeshInstance3D" parent="."]
+position = Vector3(0.365, 0.654, 0)
+rotation = Vector3(0, 0, 0.1570796)
+mesh = SubResource("Mesh_Arm")

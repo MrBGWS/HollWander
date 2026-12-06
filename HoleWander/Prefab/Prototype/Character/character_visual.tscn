@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://Prefab/Prototype/Character/body_whitebox.tscn" id="1_body"]
+[ext_resource type="PackedScene" path="res://Prefab/Prototype/Character/head_whitebox.tscn" id="2_head"]
+[ext_resource type="PackedScene" path="res://Prefab/Prototype/Character/head_overlay_whitebox.tscn" id="3_head_overlay"]
+[ext_resource type="PackedScene" path="res://Prefab/Prototype/Character/body_overlay_whitebox.tscn" id="4_body_overlay"]
+[ext_resource type="PackedScene" path="res://Prefab/Prototype/Character/special_overlay_whitebox.tscn" id="5_special"]
+
+[node name="CharacterVisual" type="Node3D"]
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 0.94, 0)
+
+[node name="Default" parent="Head" instance=ExtResource("2_head")]
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Default" parent="Body" instance=ExtResource("1_body")]
+
+[node name="HeadOverlay" type="Node3D" parent="."]
+position = Vector3(0, 1.4, 0)
+
+[node name="Default" parent="HeadOverlay" instance=ExtResource("3_head_overlay")]
+
+[node name="BodyOverlay" type="Node3D" parent="."]
+position = Vector3(0, 0.685, -0.22)
+
+[node name="Default" parent="BodyOverlay" instance=ExtResource("4_body_overlay")]
+
+[node name="SpecialOverlay" type="Node3D" parent="."]
+position = Vector3(0, 0.68, 0.22)
+
+[node name="Default" parent="SpecialOverlay" instance=ExtResource("5_special")]
+
+[node name="Projectile" type="Node3D" parent="."]
+position = Vector3(0, 0.78, -0.38)

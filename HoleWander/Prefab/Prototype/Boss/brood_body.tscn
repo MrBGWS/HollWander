@@ -1,0 +1,97 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatStem"]
+albedo_color = Color(0.69, 0.55, 0.42, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="MatCap"]
+albedo_color = Color(0.45, 0.12, 0.29, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="MatGill"]
+albedo_color = Color(0.24, 0.055, 0.19, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="MatPore"]
+albedo_color = Color(1, 0.72, 0.31, 1)
+emission_enabled = true
+emission = Color(0.55, 0.12, 0.02, 1)
+
+[sub_resource type="CylinderMesh" id="Stem"]
+material = SubResource("MatStem")
+top_radius = 0.56
+bottom_radius = 0.88
+height = 1.92
+radial_segments = 9
+rings = 1
+
+[sub_resource type="SphereMesh" id="Cap"]
+material = SubResource("MatCap")
+radius = 1.76
+height = 1.7
+radial_segments = 16
+rings = 7
+
+[sub_resource type="SphereMesh" id="Gill"]
+material = SubResource("MatGill")
+radius = 1.65
+height = 0.6
+radial_segments = 16
+rings = 4
+
+[sub_resource type="SphereMesh" id="Pore"]
+material = SubResource("MatPore")
+radius = 0.25
+height = 0.32
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Root"]
+material = SubResource("MatGill")
+top_radius = 0.82
+bottom_radius = 1.18
+height = 0.33
+radial_segments = 10
+rings = 0
+
+[node name="BroodBody" type="Node3D"]
+
+[node name="Roots" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.15, 0)
+mesh = SubResource("Root")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 0)
+mesh = SubResource("Stem")
+
+[node name="Gills" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.76, 0)
+mesh = SubResource("Gill")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.12, 0)
+mesh = SubResource("Cap")
+
+[node name="PoreA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.7, 2.81, 0.4)
+mesh = SubResource("Pore")
+
+[node name="PoreB" type="MeshInstance3D" parent="."]
+position = Vector3(0.4, 2.9, -0.43)
+scale = Vector3(1.26, 1, 1.26)
+mesh = SubResource("Pore")
+
+[node name="PoreC" type="MeshInstance3D" parent="."]
+position = Vector3(1.17, 2.64, 0.37)
+scale = Vector3(0.75, 0.8, 0.75)
+mesh = SubResource("Pore")
+
+[node name="PoreD" type="MeshInstance3D" parent="."]
+position = Vector3(-0.09, 2.68, 1.17)
+scale = Vector3(0.71, 0.86, 0.71)
+mesh = SubResource("Pore")
+
+[node name="PoreE" type="MeshInstance3D" parent="."]
+position = Vector3(-0.95, 2.57, -0.81)
+scale = Vector3(0.76, 0.8, 0.76)
+mesh = SubResource("Pore")

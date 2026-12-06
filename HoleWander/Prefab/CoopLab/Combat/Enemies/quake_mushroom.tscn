@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StemColor"]
+albedo_color = Color(0.83, 0.69, 0.48, 1)
+
+[sub_resource type="CylinderMesh" id="Stem"]
+material = SubResource("StemColor")
+top_radius = 0.29
+bottom_radius = 0.36
+height = 0.75
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="CapColor"]
+albedo_color = Color(0.87, 0.25, 0.39, 1)
+
+[sub_resource type="SphereMesh" id="Cap"]
+material = SubResource("CapColor")
+radius = 0.69
+height = 0.76
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="EyeColor"]
+albedo_color = Color(0.12, 0.08, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="Eye"]
+material = SubResource("EyeColor")
+size = Vector3(0.09, 0.12, 0.07)
+
+[node name="QuakeMushroom" type="Node3D"]
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.375, 0)
+mesh = SubResource("Stem")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 0)
+mesh = SubResource("Cap")
+
+[node name="LeftEye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.125, 0.53, -0.295)
+mesh = SubResource("Eye")
+
+[node name="RightEye" type="MeshInstance3D" parent="."]
+position = Vector3(0.125, 0.53, -0.295)
+mesh = SubResource("Eye")

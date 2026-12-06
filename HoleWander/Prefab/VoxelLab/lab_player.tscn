@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Prefab/VoxelLab/lab_player.gd" id="3_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_body"]
+radius = 0.55
+height = 1.65
+
+[sub_resource type="StandardMaterial3D" id="Material_body"]
+albedo_color = Color(0.41, 0.77, 0.8, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("Material_body")
+radius = 0.35
+height = 1.1
+
+[sub_resource type="StandardMaterial3D" id="Material_cap"]
+albedo_color = Color(0.99, 0.7, 0.32, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_cap"]
+material = SubResource("Material_cap")
+radius = 0.4
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Material_swing"]
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.36, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_swing"]
+material = SubResource("Material_swing")
+size = Vector3(0.10, 0.10, 1.45)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("3_player")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=2122607354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("CapsuleShape_body")
+
+[node name="Silhouette" type="Node3D" parent="." unique_id=1721242516]
+
+[node name="Body" type="MeshInstance3D" parent="Silhouette" unique_id=1618968966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="Cap" type="MeshInstance3D" parent="Silhouette" unique_id=467859948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.27, -0.055)
+mesh = SubResource("SphereMesh_cap")
+
+[node name="Swing" type="Node3D" parent="Silhouette"]
+visible = false
+position = Vector3(0, 0.85, 0)
+
+[node name="Blade" type="MeshInstance3D" parent="Silhouette/Swing"]
+position = Vector3(0, 0, -0.92)
+mesh = SubResource("Mesh_swing")
+cast_shadow = 0
+
+[node name="Arm" type="SpringArm3D" parent="." unique_id=1701930434]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 1.47, 0)
+spring_length = 3.6
+margin = 0.08
+
+[node name="Camera3D" type="Camera3D" parent="Arm" unique_id=2047054520]
+fov = 72.0
+far = 78.0
+

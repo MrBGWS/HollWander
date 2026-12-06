@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Config/Recipes/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pot"
+sort_order = 30
+ingredients = Dictionary[StringName, int]({&"hard_cap": 1})
+output = &"pot"
+place_in_world = true
+requires_campfire = true

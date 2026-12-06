@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Prefab/CoopLab/coop_lab.tscn" id="1_base"]
+[ext_resource type="Script" path="res://Prefab/Prototype/prototype.gd" id="2_run"]
+[ext_resource type="PackedScene" path="res://Prefab/Prototype/Survival/survival.tscn" id="3_survival"]
+
+[node name="HoleWanderPrototype" instance=ExtResource("1_base")]
+script = ExtResource("2_run")
+
+[node name="Survival" parent="." instance=ExtResource("3_survival")]

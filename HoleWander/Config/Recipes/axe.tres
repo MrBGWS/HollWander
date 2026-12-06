@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Config/Recipes/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"axe"
+sort_order = 0
+ingredients = Dictionary[StringName, int]({&"wood": 1, &"hard_cap": 1})
+output = &"axe"

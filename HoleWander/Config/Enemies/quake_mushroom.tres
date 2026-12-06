@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Prefab/CoopLab/Combat/Enemies/enemy_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" path="res://Prefab/CoopLab/Combat/Enemies/quake_mushroom.tscn" id="2_view"]
+
+[resource]
+script = ExtResource("1_stats")
+id = &"quake_mushroom"
+kind = 0
+display_name = "震地菇"
+appearance = ExtResource("2_view")
+spawn_offset = Vector3(12, 0, 23)
+max_hp = 32.0
+move_speed = 1.85

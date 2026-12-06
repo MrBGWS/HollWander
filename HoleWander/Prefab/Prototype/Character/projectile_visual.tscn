@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Pellet"]
+albedo_color = Color(0.68, 0.82, 0.75, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="Mesh_Pellet"]
+material = SubResource("Mat_Pellet")
+radius = 0.09
+height = 0.18
+radial_segments = 12
+rings = 6
+
+[node name="ProjectileVisual" type="Node3D"]
+
+[node name="Pellet" type="MeshInstance3D" parent="."]
+scale = Vector3(0.8, 0.8, 1.4)
+mesh = SubResource("Mesh_Pellet")

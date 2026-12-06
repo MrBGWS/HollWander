@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Config/Items/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pork"
+display_name = "生猪肉"
+sort_order = 30
+drop_color = Color(0.984313725, 0.533333333, 0.635294118, 1)

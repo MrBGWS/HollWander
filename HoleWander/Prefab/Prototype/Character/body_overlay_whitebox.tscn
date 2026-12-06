@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Chest"]
+albedo_color = Color(0.5, 0.62, 0.57, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_Chest"]
+material = SubResource("Mat_Chest")
+size = Vector3(0.24, 0.16, 0.065)
+
+[node name="BodyOverlayWhitebox" type="Node3D"]
+
+[node name="ChestPlate" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_Chest")

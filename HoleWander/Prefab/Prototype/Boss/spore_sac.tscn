@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatShell"]
+albedo_color = Color(0.59, 0.78, 0.23, 1)
+roughness = 0.79
+emission_enabled = true
+emission = Color(0.10, 0.13, 0.018, 1)
+
+[sub_resource type="StandardMaterial3D" id="MatSeam"]
+albedo_color = Color(0.96, 1, 0.47, 1)
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="Shell"]
+material = SubResource("MatShell")
+radius = 0.39
+height = 0.78
+radial_segments = 10
+rings = 5
+
+[sub_resource type="TorusMesh" id="Seam"]
+material = SubResource("MatSeam")
+inner_radius = 0.299
+outer_radius = 0.34
+rings = 12
+ring_segments = 6
+
+[node name="SporeSac" type="Node3D"]
+
+[node name="Shell" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.39, 0)
+mesh = SubResource("Shell")
+
+[node name="Seam" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.59, 0)
+mesh = SubResource("Seam")
+cast_shadow = 0

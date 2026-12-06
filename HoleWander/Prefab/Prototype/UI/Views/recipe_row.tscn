@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[node name="RecipeRow" type="VBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Action" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_force_pass_scroll_events = true
+text = "制作"
+
+[node name="Ingredients" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.89, 0.89, 1)
+autowrap_mode = 3
+
+[node name="Reason" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.76, 0.52, 1)
+autowrap_mode = 3

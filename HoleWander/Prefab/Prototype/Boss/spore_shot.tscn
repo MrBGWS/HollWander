@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="MatShot"]
+albedo_color = Color(1, 0.35, 0.13, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="MatTail"]
+albedo_color = Color(0.96, 0.69, 0.27, 1)
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="Shot"]
+material = SubResource("MatShot")
+radius = 0.22
+height = 0.44
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Tail"]
+material = SubResource("MatTail")
+radius = 0.1
+height = 0.20
+radial_segments = 8
+rings = 4
+
+[node name="SporeShot" type="Node3D"]
+
+[node name="Core" type="MeshInstance3D" parent="."]
+mesh = SubResource("Shot")
+cast_shadow = 0
+
+[node name="Tail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.19)
+scale = Vector3(0.9, 0.9, 2.1)
+mesh = SubResource("Tail")
+cast_shadow = 0
