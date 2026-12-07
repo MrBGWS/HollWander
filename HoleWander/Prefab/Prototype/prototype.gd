@@ -93,39 +93,13 @@ func _ensure_stage(layer: int) -> Stage:
 	stage.add_child(viewer)
 	stages[layer] = stage
 	$Levels.add_child(stage)
-	if layer == 1:
-		_waypoint(stage, forest, Vector2(16, 13), "蘑菇森林 · 前方偏右为育母菇")
-		_waypoint(stage, forest, Vector2(16, 20), "南侧：震地菇、香菇猪")
-	else:
-		_waypoint(stage, forest, Vector2(16, 16), "已到达 · 蘑菇森林下方")
 	return stage
-
-func _waypoint(stage: Node3D, forest: Variant, spot: Vector2, text: String) -> void:
-	var sign_node := Label3D.new()
-	sign_node.text = text
-	sign_node.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sign_node.pixel_size = 0.012
-	sign_node.font_size = 42
-	sign_node.modulate = Color("ffe1a3")
-	stage.add_child(sign_node)
-	var surface_y: float = float(forest.height_at(spot.x, spot.y)) + stage.global_position.y if forest is Stream else float(forest.surface_height(spot.x, spot.y))
-	sign_node.global_position = Vector3(spot.x, surface_y + 2.1, spot.y)
 
 func _forest(layer: int) -> Variant:
 	return stages[layer].get_node("Forest") if stages.has(layer) else null
 
 func _stream_enabled() -> bool:
 	return use_streaming
-
-func _prepare_world() -> void:
-	var already_prepared := not stages.is_empty()
-	super._prepare_world()
-	if use_streaming and not already_prepared and _ready_viewers:
-		var upper := _stream(1)
-		var lower := _stream(2)
-		_waypoint(stages[1], upper, Vector2(16, 13), "蘑菇森林 · 前方偏右为育母菇")
-		_waypoint(stages[1], upper, Vector2(16, 20), "南侧：震地菇、香菇猪")
-		_waypoint(stages[2], lower, Vector2(16, 16), "已到达 · 蘑菇森林下方")
 
 func _stream_seed() -> int:
 	return world_seed
